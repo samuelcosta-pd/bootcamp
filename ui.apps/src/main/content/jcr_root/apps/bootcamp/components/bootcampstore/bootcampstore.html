@@ -1,0 +1,59 @@
+<sly data-sly-use.model="com.bootcamp.core.core.models.BootcampStoreModel" />
+
+<div class="bootcamp-store">
+    <h2>Loja Bootcamp</h2>
+
+    <!-- Se tiver produtos -->
+    <sly data-sly-test="${model.hasProducts}">
+
+        <div data-sly-list.product="${model.products}">
+
+            <div class="product-card">
+
+                <!-- Imagem -->
+                <div data-sly-test="${product.image_url}">
+                    <img src="${product.image_url}" alt="${product.name}" width="200" />
+                </div>
+
+                <!-- Fallback sem imagem -->
+                <div data-sly-test="${!product.image_url}">
+                    <p>Sem imagem</p>
+                </div>
+
+                <!-- Nome -->
+                <h3>${product.name}</h3>
+
+                <!-- SKU -->
+                <p><strong>SKU:</strong> ${product.sku}</p>
+
+                <!-- Preço -->
+                <p><strong>Preço:</strong> R$ ${product.price}</p>
+
+                <!-- Descricao -->
+                <p data-sly-test="${product.description}">
+                    ${product.description}
+                </p>
+
+                <!-- Tech Stack -->
+                <p data-sly-test="${product.tech_stack}">
+                    <strong>Tech:</strong> ${product.tech_stack}
+                </p>
+
+                <!-- Badge destaque -->
+                <p data-sly-test="${product.bootcamp_highlight}">
+                    <strong>Destaque</strong>
+                </p>
+
+                <hr />
+            </div>
+
+        </div>
+
+    </sly>
+
+    <!-- Se NÃO tiver produtos -->
+    <sly data-sly-test="${!model.hasProducts}">
+        <p>Nenhum produto encontrado.</p>
+    </sly>
+
+</div>
